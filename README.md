@@ -14,13 +14,18 @@ Docker Composeで簡単に環境を構築できます。
 
 ```
 python-sql/
-├── docker-compose.yml    # Docker Compose設定
-├── Dockerfile            # Pythonアプリケーション用Dockerfile
-├── requirements.txt      # Python依存パッケージ
+├── .gitignore           # Git除外ファイル設定
+├── docker-compose.yml   # Docker Compose設定
+├── Dockerfile           # Pythonアプリケーション用Dockerfile
+├── requirements.txt     # Python依存パッケージ
 ├── app/
-│   ├── models.py        # SQLAlchemyモデル定義
-│   └── main.py          # デモアプリケーション
-└── README.md            # このファイル
+│   ├── main.py         # デモアプリケーション
+│   ├── models/         # SQLAlchemyモデル定義
+│   │   ├── base.py     # ベースモデル・DB設定
+│   │   └── user.py     # Userモデル
+│   └── repositories/   # リポジトリパターン実装
+│       └── user.py     # UserRepository
+└── README.md           # このファイル
 ```
 
 ## 機能
