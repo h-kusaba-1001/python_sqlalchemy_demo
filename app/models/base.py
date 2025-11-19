@@ -19,5 +19,9 @@ def get_session():
 
 def init_db():
     engine = get_engine()
+    # デモなのでテーブル全消しから作り直す
+    print("Dropping all existing tables...")
+    Base.metadata.drop_all(engine)
+    print("Creating all tables...")
     Base.metadata.create_all(engine)
     print("Database tables created successfully!")

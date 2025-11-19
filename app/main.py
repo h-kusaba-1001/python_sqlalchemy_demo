@@ -18,6 +18,7 @@ def main():
     time.sleep(2)
     
     print("\n[1] Initializing database...")
+    # デモなのでテーブル全消しから作り直す
     init_db()
     
     session = get_session()
